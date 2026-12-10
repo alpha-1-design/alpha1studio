@@ -27,7 +27,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://alpha1studio.vercel.app/#org","name":"Alpha-1 Studio","url":"https://alpha1studio.vercel.app/","logo":"https://alpha1studio.vercel.app/icon-512.png","description":"Independent technology studio building privacy-first products, AI tools and developer utilities.","foundingLocation":{"@type":"Place","name":"Kumasi, Ghana"},"founder":{"@id":"https://alpha1studio.vercel.app/#sam"},"email":"alphariansamuel@gmail.com","sameAs":["https://github.com/alpha-1-design"]},
+{"@type":"Organization","@id":"https://alpha1studio.vercel.app/#org","name":"Alpha-1 Studio","url":"https://alpha1studio.vercel.app/","logo":"https://alpha1studio.vercel.app/icon-512.png","description":"Independent technology studio building apps, websites and developer utilities from Kumasi.","foundingLocation":{"@type":"Place","name":"Kumasi, Ghana"},"founder":{"@id":"https://alpha1studio.vercel.app/#sam"},"email":"alphariansamuel@gmail.com","sameAs":["https://github.com/alpha-1-design"]},
 {"@type":"Person","@id":"https://alpha1studio.vercel.app/#sam","name":"Samuel Mensah","jobTitle":"Full-Stack Developer and Creative Engineer","description":"Full-stack developer, hosting specialist, video editor, photo editor and creative engineer based in Kumasi, Ghana.","image":"https://alpha1studio.vercel.app/assets/portrait.webp","email":"alphariansamuel@gmail.com","worksFor":{"@id":"https://alpha1studio.vercel.app/#org"},"sameAs":["https://github.com/alpha-1-design","https://t.me/Alpharianbaby1","https://www.instagram.com/samuelmensah607","https://youtube.com/@alpharianbaby"]},
 {"@type":"WebSite","@id":"https://alpha1studio.vercel.app/#site","url":"https://alpha1studio.vercel.app/","name":"Alpha-1 Studio","publisher":{"@id":"https://alpha1studio.vercel.app/#org"},"inLanguage":"en"},
 {"@type":"WebPage","@id":"https://alpha1studio.vercel.app/#page","url":"https://alpha1studio.vercel.app/","name":"Alpha-1 Studio — tools that keep your data yours","isPartOf":{"@id":"https://alpha1studio.vercel.app/#site"},"about":{"@id":"https://alpha1studio.vercel.app/#org"},"mentions":{"@id":"https://alpha1studio.vercel.app/#sam"},"primaryImageOfPage":"https://alpha1studio.vercel.app/og.png"},
@@ -98,8 +98,9 @@ h1{font-family:var(--serif);font-size:var(--t8);line-height:1.02;letter-spacing:
 .btn-primary:hover{background:var(--ink);border-color:var(--ink)}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ln)}
 .btn-ghost:hover{border-color:var(--ac);color:var(--ac)}
-.hero-figure{position:relative}
-.hero-figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--ln);aspect-ratio:1400/849;object-fit:cover}
+.hero-figure{position:relative;isolation:isolate}
+.hero-figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--ln);border-radius:10px;z-index:-1}
+.hero-figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--ln);aspect-ratio:1400/849;object-fit:cover;box-shadow:8px 8px 0 var(--soft)}
 .fig-cap{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:var(--t1);color:var(--mu);margin-top:12px;line-height:1.5}
 .fig-cap span:last-child{color:var(--ac)}
 
@@ -140,7 +141,7 @@ h1{font-family:var(--serif);font-size:var(--t8);line-height:1.02;letter-spacing:
 .fd-meta{font-family:var(--mono);font-size:var(--t1);color:var(--mu);line-height:1.8;margin-top:18px}
 
 .feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--sf);margin-bottom:16px}
-.feature > img{width:100%;height:100%;min-height:320px;object-fit:cover;aspect-ratio:1/1}
+.feature > img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:top center;aspect-ratio:1/1}
 .feature-body{padding:38px;display:flex;flex-direction:column;justify-content:center}
 .feature-body .mono{color:var(--ac);margin-bottom:18px}
 .feature-body h3{font-family:var(--serif);font-size:var(--t6);font-weight:400;letter-spacing:-.025em;line-height:1.2;margin-bottom:16px}
@@ -180,6 +181,35 @@ h1{font-family:var(--serif);font-size:var(--t8);line-height:1.02;letter-spacing:
 .dir-row:hover .dn{color:var(--ac)}
 .dir-note{font-size:var(--t2);color:var(--mu);line-height:1.7;margin-top:18px;border-top:1px solid var(--ln);padding-top:16px}
 .dir-note b{color:var(--ink);font-weight:500}
+
+.apps-tint{background:#F2EEE4}
+.apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.app-card{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:26px;min-height:230px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--soft);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .2s}
+.app-card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--soft);border-color:var(--ac)}
+.app-card::before{content:"";position:absolute;top:14px;right:14px;width:16px;height:16px;border-top:1px solid var(--ac);border-right:1px solid var(--ac)}
+.app-index{font-family:var(--mono);font-size:var(--t1);color:var(--ac);letter-spacing:.1em;margin-bottom:24px}
+.app-card h3{font-family:var(--serif);font-size:var(--t5);font-weight:400;line-height:1.2;margin-bottom:8px}
+.app-cat{font-family:var(--mono);font-size:var(--t1);color:var(--mu);text-transform:uppercase;letter-spacing:.09em;margin-bottom:18px}
+.app-card p{font-size:var(--t2);color:var(--mu);line-height:1.65;flex:1;margin-bottom:20px}
+.app-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);padding-top:15px}
+.status{font-family:var(--mono);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ln);border-radius:999px;padding:5px 10px;color:var(--mu);background:var(--bg)}
+.status.live{border-color:var(--ac);color:var(--ac);background:var(--soft)}
+.app-link{font-family:var(--mono);font-size:var(--t1);color:var(--ac)}
+.roadmap-strip{margin-top:18px;background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.roadmap-strip .mono{color:var(--ac)}
+.roadmap-strip p{font-size:var(--t2);color:var(--mu);margin-top:8px;max-width:620px;line-height:1.65}
+.roadmap-strip a{white-space:nowrap;border-bottom:1px solid var(--ln)}
+.release-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.release{background:var(--sf);padding:14px 16px;display:flex;align-items:center;gap:10px;min-width:0}
+.rail-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
+.release.testing .rail-dot{background:var(--mu)}
+.release.soon .rail-dot{border:1px solid var(--ac);background:transparent}
+.rail-name{font-family:var(--mono);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-state{font-size:var(--t2);color:var(--mu);margin-left:auto;white-space:nowrap}
+.product-shot{width:100%;height:160px;object-fit:cover;object-position:top center;border:1px solid var(--ln);border-radius:6px;margin-bottom:20px;background:var(--soft)}
+.stat{border-left:3px solid var(--soft)}
+.stat:first-child{border-left-color:var(--ac)}
+.card,.receipt,.dir-col,.about-block{box-shadow:0 1px 0 var(--ln),0 14px 34px rgba(26,27,24,.035)}
 
 .about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:start}
 .about-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ac);margin-bottom:26px}
@@ -286,6 +316,7 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
 @media(max-width:1000px){
   .hero-grid{grid-template-columns:1fr;gap:48px}
   .about-grid,.dir-grid,.feature{grid-template-columns:1fr;gap:40px}
+  .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dir-grid,.feature{gap:16px}
   .about-lower{grid-template-columns:1fr}
   .grid3,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -300,7 +331,9 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
   .hero{padding:64px 0 56px}
   h1{font-size:var(--t6)}
   .hero .lede{font-size:var(--t3)}
-  .stats,.grid3,.grid2,.contact-grid,.feature,.foot-top{grid-template-columns:1fr}
+  .stats,.grid3,.grid2,.contact-grid,.feature,.foot-top,.apps-grid,.release-rail{grid-template-columns:1fr}
+  .product-shot{height:140px}
+  .roadmap-strip{flex-direction:column;align-items:flex-start}
   .stats{margin-top:48px}
   .sec-note{margin-left:0}
   .head{gap:10px;padding-top:12px;padding-bottom:12px}
@@ -323,7 +356,7 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
 <header><div class="wrap head">
   <a class="mark" href="#top"><img src="mark.svg" alt="Alpha-1 Studio icon" width="30" height="30"><b>A1 / Studio</b></a>
   <nav>
-    <a href="#work">Top projects</a><a href="#directory">Directory</a><a href="#receipts">Principles</a><a href="#open">Open source</a><a href="#about">About me</a><a href="#contact">Contact</a>
+    <a href="#work">Top projects</a><a href="#apps">Apps</a><a href="#directory">Directory</a><a href="#receipts">How we work</a><a href="#open">Open source</a><a href="#about">About me</a><a href="#contact">Contact</a>
   </nav>
   <a class="head-cta" href="#contact">Let's talk →</a>
 </div></header>
@@ -332,9 +365,9 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
 <section class="hero" id="top"><div class="wrap">
   <div class="hero-grid">
     <div>
-      <div class="eyebrow hero-line">Independent technology studio · Kumasi, Ghana · est. 2025</div>
+      <div class="eyebrow hero-line">Independent technology studio · est. 2025</div>
       <h1 class="hero-line">Tools that keep your data yours.</h1>
-      <p class="lede hero-line">Four top projects, one index for everything else. Websites, apps and open source, all on one page. No accounts, no analytics, no third-party requests. Built in Kumasi, used everywhere.</p>
+      <p class="lede hero-line">Built for people who want their tools to work without sign-ins, tracking, or unnecessary noise. Open a project. Try an app. Browse the rest.</p>
       <div class="actions hero-line">
         <a class="btn btn-primary" href="#work" data-magnetic>Explore the work <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="#contact" data-magnetic>Get in touch</a>
@@ -346,26 +379,33 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
     </figure>
   </div>
   <div class="stats" id="stats"></div>
-  <div class="source-note">Every figure is computed from the index on this page.</div>
+  <div class="source-note">Independent work, built and maintained by one person.</div>
 </div></section>
 
 <section class="band"><div class="band-in">
   <img src="assets/band.webp" width="1600" height="970" alt="Layered warm paper planes with a single vermilion diagonal line" loading="lazy" decoding="async" aria-hidden="true">
   <div class="wrap band-copy">
     <span class="mono">02 / The premise</span>
-    <h2 class="rise">Restraint is a feature, not a limitation.</h2>
-    <p>Most software asks for your data before it does anything useful. We build the other way round: the tool runs, then you decide what leaves your device — if anything.</p>
+    <h2 class="rise">Software should feel like it belongs to you.</h2>
+    <p>Good tools do their work quietly. They open fast, keep your files in your hands, and don't ask for more than they need.</p>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">03 / TOP PROJECTS</span><h2>Four things we lead with</h2><p class="sec-note">Chosen by Sam. Each card states how it ships — F-Droid, GitHub Pages or the web — and what it costs. Nothing else gets a product card.</p></div>
+  <div class="sec-head rise"><span class="sec-no">03 / TOP PROJECTS</span><h2>Four things we lead with</h2><p class="sec-note">Projects I keep coming back to. Each card says what it does and how to open it.</p></div>
   <div class="feature" id="featured"></div>
   <div class="grid3" id="products"></div>
 </div></section>
 
+<section class="apps-tint" id="apps"><div class="wrap">
+  <div class="sec-head rise"><span class="sec-no">04 / APPS</span><h2>Apps on the shelf</h2><p class="sec-note">Three jobs, three apps. BLACKBOX is out. OG and MultiPass are being tested in private.</p></div>
+  <div class="release-rail" id="release-rail"></div>
+  <div class="apps-grid" id="apps-grid"></div>
+  <div class="roadmap-strip"><div><span class="mono">Roadmap</span><p>More tools are being shaped around real needs. Nothing is promised here yet.</p></div><a class="mono" href="#contact">Suggest one ↗</a></div>
+</div></section>
+
 <section id="directory"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">04 / DIRECTORY</span><h2>Everything, in one place</h2><p class="sec-note"><span id="dir-count"></span>. Websites and apps are deliberately separated, because they are different things to build and different things to install.</p></div>
+  <div class="sec-head rise"><span class="sec-no">05 / DIRECTORY</span><h2>Everything, in one place</h2><p class="sec-note"><span id="dir-count"></span>. Websites and app releases are kept apart because they are different things to open.</p></div>
   <div class="dir-grid">
     <div class="dir-col">
       <div class="dir-head"><span class="mono">Websites</span><span class="mono muted" id="dir-web-count"></span></div>
@@ -374,26 +414,26 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
     <div class="dir-col">
       <div class="dir-head"><span class="mono">Apps</span><span class="mono muted" id="dir-app-count"></span></div>
       <div id="dir-app"></div>
-      <p class="dir-note"><b>Only BLACKBOX ships through a store.</b> It is published on F-Droid as <span class="mono" style="font-size:var(--t1)">com.blackbox.app</span> and carries the official F-Droid mark. The other Android and desktop apps are source-only or private and are not linked here.</p>
+      <p class="dir-note"><b>BLACKBOX is live on F-Droid.</b> OG and MultiPass are in private testing. They have a place on the app shelf, but no install link here yet.</p>
     </div>
   </div>
   <p class="source-note" style="margin-top:20px">Only studio-owned public surfaces are listed.</p>
 </div></section>
 
 <section id="receipts"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">05 / PRINCIPLES</span><h2>Claims, with receipts</h2><p class="sec-note">The old site made promises its own source contradicted. Every claim here carries its evidence next to it.</p></div>
+  <div class="sec-head rise"><span class="sec-no">06 / HOW WE WORK</span><h2>A few simple rules</h2><p class="sec-note">How the site and the products are put together, in plain words.</p></div>
   <div class="grid3" id="principles"></div>
 </div></section>
 
 <section id="open"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">06 / OPEN SOURCE</span><h2>The studio repository index</h2><p class="sec-note">Every public studio repository, including one archived repo and one profile README. Descriptions, languages, stars and live links come from a single audited inventory.</p></div>
+  <div class="sec-head rise"><span class="sec-no">07 / OPEN SOURCE</span><h2>The studio repository index</h2><p class="sec-note">Public repositories from the studio account. Filter by language.</p></div>
   <div class="filters" id="filters"><span class="filter-count" id="filter-count"></span></div>
   <div class="grid3" id="repos"></div>
   <p class="source-note" style="margin-top:20px"><span id="repo-summary"></span></p>
 </div></section>
 
 <section id="about"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">07 / ABOUT ME</span><h2>The person behind the studio</h2><p class="sec-note">Full-stack development, deployment, video and photo work. Practice areas, published rates and ways to reach me, all in one place.</p></div>
+  <div class="sec-head rise"><span class="sec-no">08 / ABOUT ME</span><h2>The person behind the studio</h2><p class="sec-note">Development, deployment, video and photo work. Practice areas, published rates and ways to reach me, all in one place.</p></div>
   <div class="about-grid">
     <div class="about-copy">
       <div class="about-status mono" id="about-status"></div>
@@ -427,7 +467,7 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="sec-head rise"><span class="sec-no">08 / CONTACT</span><h2>Start a conversation</h2><p class="sec-note">Open to collaborations, freelance work and interesting projects. Every other channel is listed in <a href="#about">About me ↗</a>.</p></div>
+  <div class="sec-head rise"><span class="sec-no">09 / CONTACT</span><h2>Start a conversation</h2><p class="sec-note">Open to collaborations, freelance work and interesting projects. Every other channel is listed in <a href="#about">About me ↗</a>.</p></div>
   <div class="contact-grid" id="contact-grid"></div>
 </div></section>
 </main>
@@ -436,10 +476,10 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
   <div class="foot-top">
     <div>
       <div class="foot-mark"><img class="wm" src="wordmark-compact.svg" alt="Alpha-1 Studio" width="190" height="44"></div>
-      <p>Independent technology studio. Privacy-first products, open repositories, built in Kumasi and available worldwide.</p>
+      <p>Independent technology studio. Apps, websites and open repositories, built in Kumasi and available worldwide.</p>
     </div>
     <div class="foot-col"><h4>Site map</h4>
-      <a href="#top">Home</a><a href="#work">Top projects</a><a href="#directory">Directory</a><a href="#receipts">Principles</a><a href="#open">Open source</a><a href="#about">About me</a><a href="#contact">Contact</a>
+      <a href="#top">Home</a><a href="#work">Top projects</a><a href="#apps">Apps</a><a href="#directory">Directory</a><a href="#receipts">How we work</a><a href="#open">Open source</a><a href="#about">About me</a><a href="#contact">Contact</a>
     </div>
     <div class="foot-col"><h4>Elsewhere</h4>
       <a href="https://f-droid.org/packages/com.blackbox.app/" target="_blank" rel="noopener"><img class="foot-ico" src="assets/fdroid-icon.svg" width="15" height="15" alt="">BLACKBOX on F-Droid ↗</a>
@@ -470,21 +510,26 @@ kbd{font-family:var(--mono);font-size:var(--t1);border:1px solid var(--ln);borde
 'use strict';
 var DATA = {
   stats:[
-    {label:'top projects',source:'Selected by Sam · 2026-11-12'},
-    {label:'studio repositories',source:'GitHub API · audited 2026-11-12'},
-    {label:'languages',source:'primaryLanguage across listed repos'},
-    {label:'live surfaces',source:'HTTP 200 probes · 2026-11-12'}
+    {label:'top projects',source:'Chosen by Sam'},
+    {label:'studio repositories',source:'Public GitHub index'},
+    {label:'languages',source:'Across listed repos'},
+    {label:'apps on the shelf',source:'1 live · 2 coming soon'}
   ],
   products:[
-    {name:'BLACKBOX',cat:'security / android',desc:'Offline security hub for developers and creators. AES-256 encrypted secrets manager, journal, 2FA authenticator and privacy tools. 100% on-device, zero cloud.',price:'Free · MIT',paid:false,url:'https://f-droid.org/packages/com.blackbox.app/',badge:'assets/fdroid-badge.svg',badgeAlt:'Get BLACKBOX on F-Droid',channelNote:'F-Droid · com.blackbox.app · MIT · 100% on-device, zero cloud',github:'https://github.com/alpha-1-design/BLACKBOX'},
-    {name:'GIA',cat:'AI / on-device',desc:'Private on-device AI workspace with 21+ providers, wake word and agentic tools. Only calls the model API you configure.',price:'Free · your own model API',paid:false,url:'https://alpha-1-design.github.io/gia-app/'},
-    {name:'GIA Cowork',cat:'AI / desktop',desc:'Linux desktop counterpart to GIA. Real terminal, real filesystem, no sandbox.',price:'Free · open source',paid:false,url:'https://gia-cowork.vercel.app'},
-    {name:'Terra-Core',cat:'data / live',desc:'Real-time global monitoring console. Live ADS-B aircraft, weather and AQI, NWS alerts, space weather, aurora oval, precipitation radar and live TV.',price:'Free',paid:false,url:'https://terra-core-nu.vercel.app'}
+    {name:'BLACKBOX',cat:'security / android',desc:'Offline password manager, 2FA codes, a journal and small privacy tools. Everything stays on the device.',price:'Free · MIT',paid:false,url:'https://f-droid.org/packages/com.blackbox.app/',image:'assets/blackbox-screenshot2.jpg',badge:'assets/fdroid-badge.svg',badgeAlt:'Get BLACKBOX on F-Droid',channelNote:'F-Droid · com.blackbox.app · MIT',github:'https://github.com/alpha-1-design/BLACKBOX'},
+    {name:'GIA',cat:'AI app',desc:'An AI-powered app you control for day-to-day tasks and research. You choose the provider.',price:'Free · your own API key',paid:false,url:'https://alpha-1-design.github.io/gia-app/',image:'assets/gia-chat.png'},
+    {name:'GIA Cowork',cat:'desktop',desc:'The desktop counterpart for heavier work. A real terminal and access to your files.',price:'Free · open source',paid:false,url:'https://gia-cowork.vercel.app'},
+    {name:'Terra-Core',cat:'live data',desc:'A live globe with aircraft, weather, alerts and news.',price:'Free',paid:false,url:'https://terra-core-nu.vercel.app',image:'assets/product-terra-core.png'}
+  ],
+  apps:[
+    {name:'BLACKBOX',cat:'secure / android',status:'Live',phase:'live',live:true,url:'https://f-droid.org/packages/com.blackbox.app/',action:'F-Droid ↗',desc:'Passwords, 2FA codes and a journal, offline.'},
+    {name:'OG',cat:'play / android',status:'Coming soon',phase:'testing',live:false,url:'',action:'Private testing',desc:'Music and videos in one place.'},
+    {name:'MultiPass',cat:'focus / android',status:'Coming soon',phase:'soon',live:false,url:'',action:'Private testing',desc:'A daily allowance for distracting apps.'}
   ],
   principles:[
-    {title:'No analytics on this page',text:'No tracking scripts, no pixels, no remote fonts.',proof:'Zero third-party resources. System fonts, local WebP images, inline CSS and JS. Verify in DevTools → Network.'},
-    {title:'No accounts',text:'Nothing here asks you to sign in or create a profile.',proof:'Every product opens directly. We do not operate a user database or collect email addresses.'},
-    {title:'Honest about cost',text:'All four top projects are free to use. One needs an API key you supply.',proof:'GIA runs on-device but calls whichever model provider you configure. BLACKBOX is MIT-licensed on F-Droid. GIA Cowork and Terra-Core are public source with live builds. No subscription is required for any of them.'}
+    {title:'No accounts',text:'Nothing here asks you to sign in. Every product opens directly, and we do not keep a user database.'},
+    {title:'No tracking',text:'No analytics, pixels or remote fonts. This page loads nothing from other services.'},
+    {title:'Clear prices',text:'The projects above are free to use. GIA needs an API key only if you want to call a model provider.'}
   ],
   /* GENERATED:START - run outputs/build_site_data.py after build_hub.py */
   repos:[
@@ -504,7 +549,7 @@ var DATA = {
   {
     "name": "alpha1studio",
     "display": "Alpha-1 Studio",
-    "desc": "This site. The canonical index for the studio, its products, live surfaces and public repositories.",
+    "desc": "This site. The index for Alpha-1 Studio products, apps and public repositories.",
     "lang": "JavaScript",
     "stars": 1,
     "kind": "Website",
@@ -736,18 +781,18 @@ var DATA = {
   "portrait_alt": "Full-length portrait of Samuel Mensah in legal robes and wig, standing before a teal doorway",
   "portrait_caption": "Samuel Mensah",
   "portrait_place": "Kumasi, GH",
-  "tagline": "I craft digital experiences that merge technical precision with creative vision. From full-stack development to multimedia production, I deliver solutions that perform at the highest level.",
+  "tagline": "Developer, editor and photographer. I build useful things and make them look considered.",
   "bio": [
-    "I'm a passionate web developer and software engineer with a keen eye for design and functionality. My journey in technology has equipped me with diverse skills ranging from full-stack development to creative multimedia production.",
-    "With expertise in modern web technologies and a creative mindset, I transform ideas into elegant, user-friendly digital solutions. Whether it's building responsive websites, developing robust applications, or creating engaging multimedia content, I bring dedication and innovation to every project.",
-    "Beyond coding, I enjoy exploring the intersection of technology and creativity through video editing, photo manipulation, and digital design. This multidisciplinary approach allows me to deliver comprehensive solutions that stand out."
+    "I'm Samuel, a developer based in Kumasi. I build Android apps, web tools and a few desktop projects.",
+    "I also edit video and photos. That work taught me to care about small details: spacing, timing, contrast and how a thing feels in use.",
+    "Most projects start from a real need. If something is slow, confusing or too dependent on a server, I try to make a better version."
   ],
   "roles": [
-    "Full-Stack Developer",
-    "Hosting Specialist",
-    "Video Editor",
-    "Photo Editor",
-    "Creative Engineer"
+    "Developer",
+    "Android apps",
+    "Web tools",
+    "Video editor",
+    "Photo editor"
   ],
   "skills": [
     {
@@ -757,10 +802,6 @@ var DATA = {
     {
       "name": "Backend Development (Node.js)",
       "level": 65
-    },
-    {
-      "name": "AI-Assisted Development",
-      "level": 90
     },
     {
       "name": "Video Editing (CapCut)",
@@ -783,7 +824,7 @@ var DATA = {
       "level": 95
     }
   ],
-  "skills_note": "Self-assessed, not a benchmark or third-party measurement.",
+  "skills_note": "Self-assessed, not a benchmark.",
   "services": [
     {
       "title": "Web & App Development",
@@ -858,7 +899,7 @@ var DATA = {
     {label:'WhatsApp',text:'+233 55 301 6346',href:'https://wa.me/233553016346'},
     {label:'Source',text:'github.com/alpha-1-design',href:'https://github.com/alpha-1-design'}
   ],
-  shortcuts:[['?','Open this shortcuts panel'],['W','Jump to top projects'],['D','Jump to directory'],['P','Jump to principles'],['O','Jump to open source'],['A','Jump to About me'],['C','Jump to contact'],['T','Back to top'],['Esc','Close this panel']],
+  shortcuts:[['?','Open this shortcuts panel'],['W','Jump to top projects'],['G','Jump to apps'],['D','Jump to directory'],['P','Jump to how we work'],['O','Jump to open source'],['A','Jump to About me'],['C','Jump to contact'],['T','Back to top'],['Esc','Close this panel']],
   notes:{
     design:[
       '<b>Paper locked</b> as the single identity. Theme switcher removed — one palette, one brand colour.',
@@ -866,7 +907,7 @@ var DATA = {
       '<b>Three original editorial images</b>, generated and locally embedded as WebP. Warm paper tonal range, one vermilion accent, no watermarks after cropping.',
       '<b>Motion is layered</b> — visible baseline with zero JS, scroll-driven <code>animation-timeline</code> behind <code>@supports</code>, pointer micro-interactions, and <code>prefers-reduced-motion</code> disabling 02 and 03.',
       '<b>No opacity-0 reveals</b>. All scroll animation is transform-only, so content is always readable. No particle canvas, glow, blur, autoplay or parallax spam.',
-      '<b>Component upgrades</b> — featured product split, language filter on repositories, magnetic buttons, underline-draw links, back-to-top, stats with provenance, expandable site map in the footer.',
+      '<b>Component upgrades</b> — featured product split, language filter on repositories, magnetic buttons, underline-draw links, back-to-top, labeled stats, a tactile app shelf and expandable site map in the footer.',
       '<b>Hub phase</b> — the directory separates websites from apps. BLACKBOX is the only F-Droid release. Studio repositories are generated from one audited inventory; 23 private repositories stay off the page.',
       '<b>Top projects, set by Sam</b> — BLACKBOX, GIA, GIA Cowork and Terra-Core. Sam Atlas and Symphonia are not part of the studio and were removed from products, directory, structured data and the open-source index.',
       '<b>About me</b> — portrait, bio, practice areas, self-assessed capability, published rates and direct channels. Each channel carries its own icon, drawn inline as SVG.',
@@ -888,15 +929,17 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 var langSet={};
 DATA.repos.forEach(function(r){if(r.lang!=='—')langSet[r.lang]=1;});
 var languages=Object.keys(langSet).sort();
-var statVals=[DATA.products.length,DATA.repos.length,languages.length,DATA.directory.length];
+var statVals=[DATA.products.length,DATA.repos.length,languages.length,DATA.apps.length];
 document.getElementById('stats').innerHTML=DATA.stats.map(function(s,i){return '<div class="stat"><b>'+statVals[i]+'</b><span>'+esc(s.label)+'</span><small>'+esc(s.source)+'</small></div>';}).join('');
 
 var f=DATA.products[0];
 var fBadge=f.badge?'<a class="fd-badge-link" href="'+esc(f.url)+'" target="_blank" rel="noopener"><img class="fd-badge" src="'+esc(f.badge)+'" width="646" height="250" alt="'+esc(f.badgeAlt)+'" loading="lazy" decoding="async"></a>':'<div><a class="go" href="'+esc(f.url)+'" target="_blank" rel="noopener">Open ↗</a></div>';
 var fMeta=f.channelNote?'<div class="fd-meta">'+esc(f.channelNote)+'<br><a class="go" href="'+esc(f.github)+'" target="_blank" rel="noopener">Source on GitHub ↗</a></div>':'';
-document.getElementById('featured').innerHTML='<img src="assets/detail.webp" width="900" height="900" alt="Closed aluminium laptop, folded paper and a vermilion pencil in hard window light" loading="lazy" decoding="async"><div class="feature-body"><span class="mono">01 / '+String(DATA.products.length).padStart(2,'0')+' · featured · '+esc(f.cat)+'</span><h3>'+esc(f.name)+'</h3><p>'+esc(f.desc)+'</p>'+fBadge+fMeta+'</div>';
-document.getElementById('products').innerHTML=DATA.products.slice(1).map(function(p,i){return '<article class="card"><div class="idx">'+String(i+2).padStart(2,'0')+' / '+String(DATA.products.length).padStart(2,'0')+'</div><h3>'+esc(p.name)+'</h3><div class="cat">'+esc(p.cat)+'</div><p>'+esc(p.desc)+'</p><div class="foot"><span class="price'+(p.paid?' paid':'')+'">'+esc(p.price)+'</span><a class="go" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open ↗</a></div></article>';}).join('');
-document.getElementById('principles').innerHTML=DATA.principles.map(function(p,i){return '<article class="receipt"><div class="no">0'+(i+1)+' / CLAIM</div><h3>'+esc(p.title)+'</h3><p class="muted" style="font-size:var(--t2)">'+esc(p.text)+'</p><div class="proof"><b>Receipt:</b> '+esc(p.proof)+'</div></article>';}).join('');
+document.getElementById('featured').innerHTML='<img src="'+esc(f.image||'assets/detail.webp')+'" width="900" height="900" alt="'+esc(f.name)+' product still" loading="lazy" decoding="async"><div class="feature-body"><span class="mono">01 / '+String(DATA.products.length).padStart(2,'0')+' · featured · '+esc(f.cat)+'</span><h3>'+esc(f.name)+'</h3><p>'+esc(f.desc)+'</p>'+fBadge+fMeta+'</div>';
+document.getElementById('products').innerHTML=DATA.products.slice(1).map(function(p,i){return '<article class="card">'+(p.image?'<img class="product-shot" src="'+esc(p.image)+'" alt="'+esc(p.name)+' product still" loading="lazy" decoding="async">':'')+'<div class="idx">'+String(i+2).padStart(2,'0')+' / '+String(DATA.products.length).padStart(2,'0')+'</div><h3>'+esc(p.name)+'</h3><div class="cat">'+esc(p.cat)+'</div><p>'+esc(p.desc)+'</p><div class="foot"><span class="price'+(p.paid?' paid':'')+'">'+esc(p.price)+'</span><a class="go" href="'+esc(p.url)+'" target="_blank" rel="noopener">Open ↗</a></div></article>';}).join('');
+document.getElementById('release-rail').innerHTML=DATA.apps.map(function(a){var state=a.phase==='live'?'F-Droid':(a.phase==='testing'?'Private beta':'Coming soon');return '<div class="release '+esc(a.phase||'soon')+'"><span class="rail-dot"></span><span class="rail-name">'+esc(a.name)+'</span><span class="rail-state">'+esc(state)+'</span></div>';}).join('');
+document.getElementById('apps-grid').innerHTML=DATA.apps.map(function(a,i){var link=a.url?'<a class="app-link" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.action)+'</a>':'<span class="app-link muted">'+esc(a.action)+'</span>';return '<article class="app-card"><h3>'+esc(a.name)+'</h3><div class="app-cat">'+esc(a.cat)+'</div><p>'+esc(a.desc)+'</p><div class="app-foot"><span class="status'+(a.live?' live':'')+'">'+esc(a.status)+'</span>'+link+'</div></article>';}).join('');
+document.getElementById('principles').innerHTML=DATA.principles.map(function(p,i){var proof=p.proof?'<div class="proof"><b>Receipt:</b> '+esc(p.proof)+'</div>':'';return '<article class="receipt"><div class="no">0'+(i+1)+' / NOTE</div><h3>'+esc(p.title)+'</h3><p class="muted" style="font-size:var(--t2)">'+esc(p.text)+'</p>'+proof+'</article>';}).join('');
 document.getElementById('repos').innerHTML=DATA.repos.map(function(r){var flag=r.status==='archived'?' · archived':'';var icon=r.fdroid?'<img class="fd-icon" src="assets/fdroid-icon.svg" width="18" height="18" alt="">':'';var live=r.url?'<a class="go" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+icon+(r.channel==='F-Droid'?'F-Droid':'Live')+' ↗</a>':'';return '<article class="repo" data-lang="'+esc(r.lang)+'"><div class="rname">'+esc(r.name)+'</div><div class="rkind">'+esc(r.kind)+flag+'</div><p>'+esc(r.desc)+'</p><div class="rmeta"><span>'+esc(r.lang)+'</span><span>'+r.stars+' stars</span>'+live+'<a class="go" href="'+esc(r.github)+'" target="_blank" rel="noopener">GitHub ↗</a></div></article>';}).join('');
 var dirWeb=DATA.directory.filter(function(d){return d.kind==='Website';});
 var dirApp=DATA.directory.filter(function(d){return d.kind!=='Website';});
@@ -905,7 +948,7 @@ document.getElementById('dir-web').innerHTML=dirWeb.map(dirRow).join('');
 document.getElementById('dir-app').innerHTML=dirApp.map(dirRow).join('');
 document.getElementById('dir-web-count').textContent=dirWeb.length+' surfaces';
 document.getElementById('dir-app-count').textContent=dirApp.length+(dirApp.length===1?' release':' releases');
-document.getElementById('dir-count').textContent=DATA.directory.length+' verified live surfaces';
+document.getElementById('dir-count').textContent=dirWeb.length+' websites and '+dirApp.length+' live app';
 document.getElementById('repo-summary').textContent=DATA.repos.length+' public studio repositories in '+languages.length+' languages: '+languages.join(', ')+'.';
 
 var A=DATA.about;
@@ -928,7 +971,7 @@ document.getElementById('socials').innerHTML=A.socials.map(function(s){var ext=s
 
 document.getElementById('contact-grid').innerHTML=DATA.contact.map(function(c){return '<div class="contact-item"><div class="lbl">'+esc(c.label)+'</div><a href="'+esc(c.href)+'">'+esc(c.text)+'</a></div>';}).join('');
 document.getElementById('kbd-list').innerHTML=DATA.shortcuts.map(function(k){return '<div class="kbd-row"><span>'+esc(k[1])+'</span><kbd>'+esc(k[0])+'</kbd></div>';}).join('');
-document.getElementById('notes-body').innerHTML='<h4>Design &amp; motion</h4><ol>'+DATA.notes.design.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol><h4>Search Console checklist</h4><ol>'+DATA.notes.seo.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol><p style="margin-top:16px">Build facts: 39 repos audited · 23 private · '+DATA.repos.length+' studio repositories indexed · '+DATA.directory.length+' live surfaces · '+DATA.products.length+' top projects · '+languages.length+' languages · 1 F-Droid release. Source: GitHub API and HTTP probes, 2026-11-12.</p>';
+document.getElementById('notes-body').innerHTML='<h4>Design &amp; motion</h4><ol>'+DATA.notes.design.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol><h4>Search Console checklist</h4><ol>'+DATA.notes.seo.map(function(n){return '<li>'+n+'</li>';}).join('')+'</ol><p style="margin-top:16px">'+DATA.repos.length+' public repositories, '+DATA.products.length+' top projects, '+DATA.apps.length+' apps on the shelf and '+languages.length+' languages. All assets are local; the page makes no external requests.</p>';
 
 var langs=['All'].concat(DATA.repos.map(function(r){return r.lang;}).filter(function(v,i,a){return a.indexOf(v)===i&&v!=='—';}).sort());
 var fbox=document.getElementById('filters');
@@ -969,7 +1012,7 @@ document.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(k==='escape'){toggleModal(false);return;}
   if(k==='?'||(e.shiftKey&&k==='/')){e.preventDefault();toggleModal(modal.hidden);return;}
-  var map={w:'#work',d:'#directory',p:'#receipts',o:'#open',a:'#about',c:'#contact'};
+  var map={w:'#work',g:'#apps',d:'#directory',p:'#receipts',o:'#open',a:'#about',c:'#contact'};
   if(map[k]){e.preventDefault();document.querySelector(map[k]).scrollIntoView({behavior:reduce?'auto':'smooth'});return;}
   if(k==='t'){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
 });
